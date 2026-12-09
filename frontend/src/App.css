@@ -1,0 +1,21 @@
+* { box-sizing: border-box; font-family: system-ui, sans-serif; }
+body { margin: 0; background: #121417; color: #f1f5f9; }
+.container { max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
+.login-box { max-width: 360px; margin-top: 6rem; background: #1e2229; padding: 2rem; border-radius: 8px; }
+.login-box form, .form-inline { display: flex; flex-direction: column; gap: 0.7rem; }
+.form-inline { flex-direction: row; flex-wrap: wrap; margin-bottom: 1.5rem; }
+input { padding: 0.6rem; border-radius: 5px; border: 1px solid #334155; background: #0f172a; color: #fff; }
+button { padding: 0.6rem 1rem; border: none; border-radius: 5px; background: #e11d48; color: #fff; font-weight: bold; cursor: pointer; }
+button:hover { opacity: 0.9; }
+.topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+.btn-salir, .btn-del { background: #475569; }
+.btn-del:hover { background: #dc2626; }
+.grid-motos { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+.card { background: #1e2229; padding: 1rem; border-radius: 8px; border: 2px solid transparent; cursor: pointer; }
+.card.activa { border-color: #e11d48; }
+.vigente { color: #4ade80; margin: 0.2rem 0; }
+.vencido { color: #f87171; font-weight: bold; margin: 0.2rem 0; }
+.panel-servicios { background: #1e2229; padding: 1.5rem; border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 0.7rem; text-align: left; border-bottom: 1px solid #334155; }
+.error { color: #f87171; }
