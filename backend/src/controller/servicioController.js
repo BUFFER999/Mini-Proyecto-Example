@@ -1,5 +1,6 @@
 const db = require('../config/db');
 
+// 1. MÉTODO GET: Consultar historial de servicios de una moto
 exports.obtenerServiciosPorMoto = async (req, res) => {
   const { id_moto } = req.params;
 
@@ -15,6 +16,7 @@ exports.obtenerServiciosPorMoto = async (req, res) => {
   }
 };
 
+// 2. MÉTODO POST: Crear un nuevo servicio técnico y actualizar kilometraje
 exports.crearServicio = async (req, res) => {
   const {
     id_moto,
@@ -46,5 +48,55 @@ exports.crearServicio = async (req, res) => {
   } catch (error) {
     console.error('Error al registrar servicio:', error);
     res.status(500).json({ mensaje: 'Error al guardar el servicio técnico' });
+  }
+};
+
+// 3. MÉTODO PUT: Actualizar un servicio técnico existente por su ID
+exports.actualizarServicio = async (req, res) => {
+  const { id } = req.params;
+  const {
+    tipo_servicio,
+    descripcion,
+    kilometraje_realizado,
+    proximo_kilometraje,
+    costo,
+    fecha_servicio
+  } = req.body;
+
+  try {
+    const [result] = await db.query(
+      `UPDATE servicios_tecnicos 
+       SET tipo_servicio = ?, descripcion = ?, kilometraje_realizado = ?, 
+           proximo_kilometraje = ?, costo = ?, fecha_servicio = ? 
+       WHERE id = ?`,
+      [tipo_servicio, descripcion, kilometraje_realizado, proximo_kilometraje, costo, fecha_servicio, id]
+    );
+
+    if (result.affectedRows === 0) {
+      return res.status(404).json({ mensaje: 'Servicio no encontrado' });
+    }
+
+    res.json({ mensaje: 'Servicio técnico actualizado correctamente' });
+  } catch (error) {
+    console.error('Error al actualizar servicio:', error);
+    res.status(500).json({ mensaje: 'Error al actualizar el servicio técnico' });
+  }
+};
+
+// 4. MÉTODO DELETE: Eliminar un servicio técnico por su ID
+exports.eliminarServicio = async (req, res) => {
+  const { id } = req.params;
+
+  try {
+    const [result] = await db.query('DELETE FROM servicios_tecnicos WHERE id = ?', [id]);
+
+    if (result.affectedRows === 0) {
+      return res.status(404).json({ mensaje: 'Servicio no encontrado' });
+    }
+
+    res.json({ mensaje: 'Servicio técnico eliminado correctamente' });
+  } catch (error) {
+    console.error('Error al eliminar servicio:', error);
+    res.status(500).json({ mensaje: 'Error al eliminar el servicio técnico' });
   }
 };
