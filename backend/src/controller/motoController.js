@@ -1,5 +1,6 @@
 const db = require('../config/db');
 
+
 exports.obtenerResumenMotocicletas = async (req, res) => {
   try {
     const query = `
@@ -17,6 +18,7 @@ exports.obtenerResumenMotocicletas = async (req, res) => {
       FROM motocicletas m
       ORDER BY m.id ASC
     `;
+
 
     const [rows] = await db.query(query);
     res.json(rows);

@@ -1,0 +1,26 @@
+rules:
+  - id: mototrack-ruta-sin-jwt
+    languages: [javascript]
+    severity: ERROR
+    message: "Vulnerabilidad de control de acceso: la ruta no tiene el middleware 'verificarToken'."
+    paths:
+      include:
+        - "*Routes.js"
+    pattern-either:
+      - pattern: router.post($PATH, $CONTROLLER)
+      - pattern: router.put($PATH, $CONTROLLER)
+      - pattern: router.delete($PATH, $CONTROLLER)
+
+  - id: mototrack-sql-concatenado
+    languages: [javascript]
+    severity: ERROR
+    message: "Riesgo de Inyección SQL: usa marcadores '?' en db.query() en lugar de interpolar variables con ${}."
+    patterns:
+      - pattern: db.query(`...${$VAR}...`, ...)
+
+  - id: mototrack-jwt-secreto-quemado
+    languages: [javascript]
+    severity: WARNING
+    message: "Secreto JWT expuesto en el código fuente. Usa process.env.JWT_SECRET."
+    patterns:
+      - pattern: jwt.sign($PAYLOAD, "...", ...)
